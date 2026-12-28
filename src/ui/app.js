@@ -75,27 +75,27 @@ function renderNav(){
   return '<button type="button" title="'+title+'" aria-label="'+title+'" data-do="nav" data-id="'+target+'" class="navline '+(target===page?'current':'')+'" '+(page===target?'aria-current="page"':'')+'>'+ic(image,19)+'<span>'+title+'</span>'+badge+'</button>';
  }
  $('#rail').innerHTML='<button class="logo" aria-label="应时工作台" data-do="nav" data-id="home">'+brand+'<strong>应时</strong></button>'+
-  '<div class="navgroup">'+nav('home','工作台','home',count?'<b>'+count+'</b>':'')+nav('all','提醒库','bell')+nav('history','消息记录','history')+'</div>'+
-  '<div class="rail-sep"></div><div class="navgroup">'+nav('inbox','投递箱','inbox',state.prefs.inbox?'<i class="live-dot"></i>':'')+
-  '<button type="button" class="navline" title="使用指南" aria-label="使用指南" data-do="guide">'+ic('help',19)+'<span>使用指南</span></button></div>'+
-  '<div class="grow"></div><div class="navgroup">'+nav('prefs','设置','gear')+'</div>'+
-  '<button type="button" class="engine" aria-label="本地模型与隐私" title="本地模型与隐私" data-do="'+(saveProblem?'retry':'privacy')+'">'+ic(saveProblem?'help':'shield',19)+'<span>'+(saveProblem?'保存失败 · 重试':'本地 AI '+(ready?'已就绪':'启动中'))+'</span><i class="live-dot '+(saveProblem?'bad':'')+'"></i></button>';
+  '<button class="add-task" type="button" data-do="new" title="新建提醒 (Ctrl + N)" aria-label="新建提醒">'+ic('plus',18)+'<span>新建提醒</span><kbd aria-hidden="true">Ctrl N</kbd></button>'+
+  '<div class="navgroup">'+nav('home','工作台','home',count?'<b>'+count+'</b>':'')+nav('all','提醒库','bell')+nav('history','消息记录','history')+
+  nav('inbox','投递箱','inbox',state.prefs.inbox?'<i class="live-dot"></i>':'')+'</div>'+
+  '<div class="grow"></div><div class="navgroup"><button type="button" class="navline" title="使用指南" aria-label="使用指南" data-do="guide">'+ic('book',19)+'<span>使用指南</span></button>'+nav('prefs','设置','gear')+'</div>'+
+  '<button type="button" class="engine" aria-label="本地模型与隐私" title="本地模型与隐私" data-do="'+(saveProblem?'retry':'privacy')+'"><i class="live-dot '+(saveProblem?'bad':'')+'"></i><span>'+(saveProblem?'保存失败 · 重试':ready?'本地运行':'正在启动')+'</span>'+ic('shield',16)+'</button>';
 }
-function header(title,meta='',actions=null){
- return '<header><div class="header-title"><h1>'+esc(title)+'</h1>'+(meta?'<span>'+esc(meta)+'</span>':'')+'</div>'+(actions===null?button('new','新建提醒','plus','primary main-new') :actions)+'</header>';
+function header(title,meta='',actions=''){
+ return '<header><div class="header-title"><h1>'+esc(title)+'</h1>'+(meta?'<span>'+esc(meta)+'</span>':'')+'</div>'+actions+'</header>';
 }
-function hero(){
+function composer(){
  return '<section class="composer" aria-label="分析新消息"><div class="compose-inner">'+
- '<div class="compose-head"><h2>有新消息吗？</h2><span class="input-source">'+(source?esc(source):'')+'</span></div>'+
- '<div class="compose-body"><textarea id="draft" rows="3" maxlength="14000" autocomplete="off" spellcheck="false" aria-label="新消息" placeholder="粘贴聊天内容、会议记录，或直接拖入截图…">'+esc(draft)+'</textarea>'+mini('clearDraft','清空输入','cross')+'</div>'+
+ '<div class="compose-head"><h2>消息分析</h2><span class="input-source">'+(source?esc(source):'')+'</span></div>'+
+ '<div class="compose-body"><textarea id="draft" rows="3" maxlength="14000" autocomplete="off" spellcheck="false" aria-label="新消息" placeholder="粘贴消息、会议记录，或将截图拖到这里…">'+esc(draft)+'</textarea>'+mini('clearDraft','清空输入','cross')+'</div>'+
  '<div class="compose-foot"><div class="tools">'+button('pick','导入文件','clip','tool')+'<em></em>'+button('paste','粘贴','clipboard','tool')+'</div>'+
- '<button type="button" class="btn primary analyze" data-do="analyze" title="Ctrl + Enter">'+(processing?'<i class="spin"></i>分析中':'分析消息'+ic('arrow',17))+'</button></div></div></section>';
+ '<button type="button" class="btn primary analyze" data-do="analyze" aria-keyshortcuts="Control+Enter" title="Ctrl + Enter">'+(processing?'<i class="spin"></i>分析中':'分析消息')+'</button></div></div></section>';
 }
 function examples(){
- return '<section class="starter"><div class="section-title"><h2>试试事件提醒</h2>'+arrow('guide','如何使用')+'</div>'+
- '<p class="subtitle">选一个场景，看看应时如何从新消息里发现该做的事。</p><div class="sample-list">'+EXAMPLES.map((x,i)=>
+ return '<section class="starter"><div class="section-title"><h2>提醒示例</h2>'+arrow('guide','使用指南')+'</div>'+
+ '<div class="sample-list">'+EXAMPLES.map((x,i)=>
  '<button class="sample" type="button" data-do="trial" data-id="'+i+'">'+showIcon(x.icon,x.color)+
- '<span class="sample-desc"><b>'+esc(x.action)+'</b><span>当'+esc(x.when.replace(/了$/,''))+'时</span></span><span class="sample-cta">试一试 '+ic('arrow',16)+'</span></button>').join('')+'</div></section>';
+ '<span class="sample-desc"><span>'+esc(x.when)+'</span>'+ic('arrow',16)+'<b>'+esc(x.action)+'</b></span><span class="sample-cta">试一试 '+ic('next',15)+'</span></button>').join('')+'</div></section>';
 }
 function brief(){
  if(!result)return '';
@@ -126,8 +126,54 @@ function row(t,library=false){
  return '<article class="record '+t.status+'" data-do="inspect" data-id="'+t.id+'" tabindex="0" role="button" aria-label="查看提醒 '+esc(t.action)+'">'+showIcon(symbolName,theme)+'<div class="record-title"><h3>'+esc(t.action)+(t.repeat?ic('repeat',14):'')+'</h3>'+
  '<p>当'+esc(t.when.replace(/了$/,''))+'时'+(t.anchor?' · '+esc(t.anchor):'')+(t.deadline&&active(t)?' · '+fmt(t.deadline,'compact')+' 检查':'')+'</p>'+details+'</div><div class="row-end">'+ctl+'</div></article>';
 }
+// Use local dates so deadlines stay on the user's calendar day.
+const dayKey=t=>localTime(t).slice(0,10);
+let pickedDay='',lastToday=dayKey(Date.now());
+function planTime(key){
+ const start=new Date(key+'T09:00');
+ if(start.getTime()<=Date.now()){
+  const next=new Date();
+  next.setHours(next.getHours()+1,0,0,0);
+  return dayKey(next)===key?next.getTime():0;
+ }
+ return start.getTime();
+}
+function calendar(){
+ const today=dayKey(Date.now()),key=pickedDay||today;
+ const date=new Date(key+'T12:00'),year=date.getFullYear(),month=date.getMonth();
+ const offset=(new Date(year,month,1).getDay()+6)%7;
+ const length=new Date(year,month+1,0).getDate();
+ const appointments=state.items.map(t=>({t,time:t.status==='sleep'?t.snoozed:active(t)?t.deadline:0}))
+  .filter(a=>a.time).sort((a,b)=>a.time-b.time);
+ const byDay=new Map();
+ for(const a of appointments){
+  const d=dayKey(a.time);
+  if(!byDay.has(d))byDay.set(d,[]);
+  byDay.get(d).push(a);
+ }
+ const agenda=byDay.get(key)||[];
+ const cells=Array.from({length:length},(_,i)=>{
+  const d=dayKey(new Date(year,month,i+1,12)),n=byDay.get(d)?.length||0;
+  return '<button type="button" class="day '+(d===today?'today ':'')+(n?'marked':'')+'" aria-label="'+d+'，'+n+' 项" tabindex="'+(d===key?0:-1)+'" aria-pressed="'+(d===key)+'" data-do="day" data-id="'+d+'">'+(i+1)+'</button>';
+ }).join('');
+ const stamp=planTime(key);
+ return '<div class="print"><div class="leaf"><strong>'+String(date.getDate()).padStart(2,'0')+'</strong><span>星期'+'日一二三四五六'[date.getDay()]+'</span></div></div>'+
+ '<div class="month-nav"><b>'+year+' 年 '+(month+1)+' 月</b><div class="grow"></div>'+mini('month','上个月','prev','-1')+'<button class="back-today" data-do="day" data-id="'+today+'">今天</button>'+mini('month','下个月','next','1')+'</div>'+
+ '<div class="month-grid">'+Array.from('一二三四五六日',v=>'<span>'+v+'</span>').join('')+'<i></i>'.repeat(offset)+cells+'</div>'+
+ '<div class="agenda-title"><b>'+(key===today?'今天':(month+1)+' 月 '+date.getDate()+' 日')+'的安排</b><div class="grow"></div>'+
+ (stamp>Date.now()?mini('plan','新建提醒，预填当天 '+localTime(stamp).slice(11,16),'plus',key):'')+'</div>'+
+ (agenda.length?agenda.map(({t,time})=>'<button class="appointment" data-do="inspect" data-id="'+t.id+'"><time>'+localTime(time).slice(11,16)+'</time><span>'+esc(t.action)+'<small>'+(t.status==='sleep'?'稍后提醒':'兜底检查')+'</small></span></button>').join(''):
+ '<p class="no-plans">没有定时安排</p>');
+}
+function refreshCalendar(focus=false){
+ const pane=$('#calendar');
+ if(!pane)return;
+ pane.innerHTML=calendar();
+ if(focus)pane.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+}
 function home(){
- return header('工作台',fmt(Date.now(),'day'))+hero()+brief()+(state.items.length?listBar():examples());
+ return '<div class="desk"><div class="journal">'+header('工作台',fmt(Date.now(),'day'))+composer()+brief()+
+ (state.items.length?listBar():examples())+'</div><aside id="calendar" aria-label="定时安排">'+calendar()+'</aside></div>';
 }
 function searchbar(placeholder,value=''){
  return '<label class="search">'+ic('search',18)+'<input id="search" maxlength="140" placeholder="'+placeholder+'" aria-label="'+placeholder+'" value="'+esc(value)+'"></label>';
@@ -156,7 +202,7 @@ const toggle=(key,title,info)=>'<button role="switch" aria-checked="'+state.pref
 const prefLink=(act,title,desc,icon,cl='')=>'<button class="pref-row '+cl+'" data-do="'+act+'">'+ic(icon,19)+'<span class="grow"><b>'+esc(title)+'</b><small>'+esc(desc)+'</small></span>'+ic('next',17)+'</button>';
 function inboxPage(){
  return header('投递箱','',button('folder','打开文件夹','folder','primary'))+
- '<section class="page-intro"><h2>把消息文件放进来</h2><p>应时运行时，可以自动分析新放入投递箱的文件。<br>已有文件、子文件夹和其他应用不会被扫描。</p></section>'+
+ '<section class="page-intro"><h2>自动接收文件</h2><p>开启后，运行中的应时只分析新放入的文件，跳过已有文件和子文件夹。</p></section>'+
  '<h3 class="group-title">接收消息</h3><div class="card">'+toggle('inbox','自动分析新文件','只处理开启后新放入或更名的文件。原文件会保留在文件夹中。')+
  '<div class="pref-row folderpath">'+ic('folder',20)+'<span class="grow"><b>本机投递箱</b><small>'+esc(info.inboxPath)+'</small></span>'+button('copyPath','复制路径','copy','secondary small')+'</div></div>'+
  '<h3 class="group-title">后台提醒</h3><div class="card">'+toggle('tray','关闭窗口后留在托盘','保持应时运行，以便继续接收文件和检查兜底时间。')+
@@ -173,19 +219,19 @@ function preferences(){
  prefLink('backup','导出备份','保存为可阅读的 JSON 文件，包含提醒、原文和记录，请妥善保管。','download')+
  prefLink('restore','从备份恢复','恢复前可以确认条数。恢复后沿用当前设备设置。','upload')+
  prefLink('resetAll','清除本机记录','清空应时里的提醒、消息、反馈及偏好。不会删除投递箱文件和导出的备份。','trash','danger')+'</div>'+
- '<div class="endbar"><span>应时　v1.0.0　·　Windows x64</span>'+button('quit','退出应时','power','tool')+'</div>';
+ '<div class="endbar"><span>应时　v1.1.0　·　Windows x64</span>'+button('quit','退出应时','power','tool')+'</div>';
 }
 function draw(top=false) {
  const main=$('#main'),prev=main.scrollTop;renderNav();
  const views={home,all:library,history:historyPage,inbox:inboxPage,prefs:preferences};
- main.innerHTML='<div class="wrap">'+views[page]()+'</div>';
+ main.innerHTML='<div class="wrap '+page+'">'+views[page]()+'</div>';
  main.scrollTop=top?0:prev;syncComposer();
 }
 function syncComposer(){
  const field=$('#draft');if(!field)return;
  $('.compose-body').classList.toggle('filled',!!field.value);
  $('.analyze').disabled=processing>0;
- $('.analyze').innerHTML=processing?'<i class="spin"></i>分析中':'分析消息'+ic('arrow',17);
+ $('.analyze').innerHTML=processing?'<i class="spin"></i>分析中':'分析消息';
  $('.input-source').textContent=source;
 }
 function selectTab(){
@@ -207,15 +253,16 @@ function confirmbox(title,text,action,label='确定',destructive=false){
  dialogBack=action;
 }
 function guide(){
- popup('使用指南','<div class="guideart"><b>记下条件，等消息来。</b></div><div class="guide">'+[
+ popup('使用指南','<div class="guide">'+[
  ['写下要等的事','点“新建提醒”，写下条件和行动，例如“客户确认初稿”与“发报价单”。也可以把含有多条约定的纪要贴到工作台，分析后选择要保存的提醒。'],
+ ['安排检查时间','在工作台月历选择日期，点安排旁边的加号。可以修改预填的兜底时间。日期下的小圆点表示有兜底检查或稍后提醒。'],
  ['把新消息交给应时','在工作台粘贴文字或截图，确认内容后点“分析消息”。也可以启用投递箱，只自动分析放入该文件夹的新文件。'],
  ['看到原文再行动','符合条件的提醒进入待处理。不确定的放进待确认。误报可以继续等，也可以把正确的说法加入条件。应时不会代你发消息或付款。']
  ].map((p,i)=>'<div><b>'+(i+1)+'</b><section><h3>'+p[0]+'</h3><p>'+p[1]+'</p></section></div>').join('')+
  '</div><div class="hintbox">'+ic('clock',17)+'<span>Ctrl + N 新建提醒　·　Ctrl + Enter 提交　·　Esc 关闭弹窗。应时退出后不再处理文件，过期的兜底时间会在下次启动时检查。</span></div>',button('trial','试个例子','play','secondary','0')+button('new','新建提醒','plus','primary'),'guide-modal');
 }
 function privacy(){
- popup('关于应时','<div class="aboutlogo">'+brand+'<div><b>应时</b><p>本地事件提醒　·　1.0.0</p></div></div>'+
+ popup('关于应时','<div class="aboutlogo">'+brand+'<div><b>应时</b><p>本地事件提醒　·　1.1.0</p></div></div>'+
  '<div class="prose"><h3>怎么判断</h3><p>BGE-small-zh-v1.5 比较句意，MiniLMv2 进行文本推断，再结合动作、否定、时间和你设置的限定词筛选。模型可能理解错人物、反讽或上下文，请核对触发原文。</p>'+
  '<h3>本机处理</h3><p>模型已随程序安装，使用 CPU 计算。截图由 Windows OCR 识别（'+esc(info.ocr||'没有可用的语言包')+'），只保留提取的文字。应时不直接连接微信或邮箱，不录屏，也不会常驻读取剪贴板。</p>'+
  '<h3>数据由你管理</h3><p>记录经 Windows DPAPI 按当前账户加密，保存在 %LOCALAPPDATA%\\Yingshi。使用相同账户的其他进程仍可能读取。投递箱里的文件和导出的 JSON 不受这层保护。</p></div>',button('close','知道了','','primary'),'privacy');
@@ -226,7 +273,7 @@ function openEditor(data={}){
  const expand=x.aliases?.length||x.anchor||x.deadline||x.note||x.repeat||x.excluded?.length;
  popup(editing?'编辑提醒':'新建提醒',
  '<form id="editor" autocomplete="off">'+
- (!editing?'<div class="quickline">'+ic('spark',17)+'<input id="quick" aria-label="一句话拆分" maxlength="290" placeholder="试试一句话：等客户确认初稿后，提醒我发报价单"><button type="button" data-do="parse">拆分</button></div>':'')+
+ (!editing?'<div class="quickline">'+ic('note',17)+'<input id="quick" aria-label="一句话拆分" maxlength="290" placeholder="试试一句话：等客户确认初稿后，提醒我发报价单"><button type="button" data-do="parse">拆分</button></div>':'')+
  '<div class="fields"><label><span><b>当什么发生时</b><em>触发条件</em></span><input data-focus type="text" id="when" maxlength="140" required placeholder="例如，客户确认初稿" value="'+esc(x.when)+'"></label>'+
  '<label><span><b>提醒我</b><em>要做的事</em></span><input id="action" maxlength="140" required placeholder="例如，发报价单给客户" value="'+esc(x.action)+'"></label></div>'+
  '<details class="extras" '+(expand?'open':'')+'><summary>更多选项<span>限定词、其他说法、兜底时间</span>'+ic('down',16)+'</summary><div class="fields">'+
@@ -462,6 +509,16 @@ async function act(action,id='',node){
  const t=findItem(id);
  if(!ready&&action!=='reload')return;
  switch(action){
+  case 'day':pickedDay=id===dayKey(Date.now())?'':id;refreshCalendar(true);return;
+  case 'month':{
+   const d=new Date((pickedDay||dayKey(Date.now()))+'T12:00');
+   d.setMonth(d.getMonth()+Number(id),1);
+   if(d.getFullYear()<1000||d.getFullYear()>2999)return;
+   pickedDay=dayKey(d);refreshCalendar();
+   $('#calendar [data-do="month"][data-id="'+id+'"]').focus({preventScroll:true});
+   return;
+  }
+  case 'plan':openEditor({deadline:planTime(id)});return;
   case 'nav':go(id);return;
   case 'new':openEditor();return;
   case 'edit':if(t)openEditor(t);return;
@@ -536,6 +593,16 @@ document.addEventListener('input',e=>{
 document.addEventListener('submit',e=>{e.preventDefault();if(modal==='editor')saveItem().catch(fail)});
 document.addEventListener('keydown',e=>{
  if(!ready||e.isComposing)return;
+ if(e.target.matches('.day')&&!modal){
+  const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];
+  if(step){
+   e.preventDefault();
+   const d=new Date(e.target.dataset.id+'T12:00');
+   d.setDate(d.getDate()+step);
+   if(d.getFullYear()>=1000&&d.getFullYear()<3000)act('day',dayKey(d)).catch(fail);
+   return;
+  }
+ }
  const mod=e.ctrlKey||e.metaKey;
  if((e.key==='Enter'||e.key===' ')&&e.target.matches('article[data-do]')){e.preventDefault();e.target.click();return;}
  if(mod&&e.key==='Enter'){e.preventDefault();if(modal==='editor')act('saveItem').catch(fail);else if(modal==='ideas')saveIdeas();else if(modal==='trial')act('trialRun').catch(fail);else if(!modal&&page==='home')act('analyze').catch(fail);return;}
@@ -574,6 +641,13 @@ $('#pick').addEventListener('change',e=>{const f=e.target.files[0];e.target.valu
 $('#restore').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';restoreFile(f).catch(fail)});
 function checkTimes(){
  if(!ready)return;
+ const today=dayKey(Date.now());
+ if(today!==lastToday){lastToday=today;refreshCalendar()}
+ else if($('#calendar')&&!pickedDay){
+  const stamp=planTime(today),add=$('.agenda-title .square');
+  if(add&&stamp)add.title=add.ariaLabel='新建提醒，预填当天 '+localTime(stamp).slice(11,16);
+  else if(add)add.remove();
+ }
  const changes=dueNow(state);
  if(changes.length){
   tab='ready';persist();draw();tell('有 '+changes.length+' 条提醒到了检查时间。','查看',()=>go('home'));call('alert',{confirmed:true}).catch(()=>{});

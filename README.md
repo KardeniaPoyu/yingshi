@@ -10,9 +10,13 @@ Offline Chinese-language reminders for Windows. Match incoming text, screenshots
 
 ## 第一次使用
 
-1. 在 Releases 下载 **Yingshi-v1.0.0-windows-x64.zip**，完整解压，打开 **应时.exe**。便携版包含模型和运行库，未做数字签名。推荐 Windows 11 x64，需要 Edge WebView2 Runtime，中文图片识别还需简体中文 OCR 语言包。
+1. 在 Releases 下载 **Yingshi-v1.1.0-windows-x64.zip**，完整解压，打开 **应时.exe**。便携版包含模型和运行库，未做数字签名。推荐 Windows 11 x64，需要 Edge WebView2 Runtime，中文图片识别还需简体中文 OCR 语言包。
 2. 在工作台找到「把报价单发给客户」，点击「试一试」，再点击「试试未发生」，观察为什么仍要等待。
 3. 点击「用这条提醒」并保存。回到工作台粘贴「客户回复，初稿已确认，按这个走。」并点击「分析消息」。核对原文后自行决定是否发出报价单。
+
+## 用月历安排检查
+
+工作台的月历只标记有明确时间的事项。选择未来日期，点击「安排」右侧的加号，创建提醒时会预填那天上午 9 点，可以修改。即使消息始终没有到来，到了兜底时间也会提醒你检查。方向键可以按天或按周移动，窄窗口里月历会移到提醒列表下方。
 
 ## 当消息发生变化
 
@@ -26,7 +30,7 @@ Offline Chinese-language reminders for Windows. Match incoming text, screenshots
 
 ## 许可
 
-原创代码和界面资源使用 [MIT 许可证](LICENSE)。[模型来源和许可](models-notices.txt) 单独列出。下载包内的第三方组件按各自许可分发，详情见包内 licenses 目录。
+原创代码和插画使用 [MIT 许可证](LICENSE)。界面内嵌 [Tabler Icons 3.34.1](https://github.com/tabler/tabler-icons) 的部分线性图标和 [Radix Colors 3.0.0](https://www.radix-ui.com/colors) 的 Sand、Tomato 色阶。两者均按 MIT 许可分发，见 [图标许可](licenses/tabler-icons.txt) 和 [色彩许可](licenses/radix-colors.txt)。[模型来源和许可](models-notices.txt) 单独列出。下载包内的第三方组件按各自许可分发，详情见包内 licenses 目录。
 
 ## 构建
 
@@ -56,7 +60,7 @@ Offline Chinese-language reminders for Windows. Match incoming text, screenshots
 - `src/Files.cs` 负责 Windows OCR、DOCX、纯文本读入和当前 Windows 账户下的 DPAPI 加密写入。
 - `src/Window.cs` 为 WinForms 与 WebView2 宿主。前端资源编入 EXE，使用本机内存响应，不启动本地 HTTP 服务。只有设置里开启后才接收投递箱新文件或注册带入剪贴板的快捷键。
 - `src/ui/logic.js` 管理状态、约定拆句、兜底时间、反馈及更正。补充说法与误报是逐条提醒的本机配置，不更新任何模型权重。
-- `src/ui/app.js`、`app.css`、`icons.js`、`index.html` 构成桌面界面。图标、山水插画均为原创的程序化图形，成品资源已经包含在源码。可选的 `design/landscape.cjs` 用 Node.js、@napi-rs/canvas 和 sharp 再生成这些资源，常规构建无需这三个依赖。
+- `src/ui/app.js`、`app.css`、`icons.js`、`index.html` 构成桌面界面。应用标志和山水插画为原创的程序化图形，成品资源已经包含在源码。可选的 `design/landscape.cjs` 用 Node.js、@napi-rs/canvas 和 sharp 再生成这些资源，常规构建无需这三个依赖。
 - `qa/` 包含合成消息、状态测试、截图示例和离线检查程序。请勿用真实个人记录作为测试夹具。界面测试会重置源码目录下的 `qa/user` 专用测试数据。QA 编译版只用于本地验证，不能发布。验证完成后脚本重新生成正式版。
 - `reports/` 包含首轮及修正后结果。修正后通过 184/184 条合成回归用例。其中，102 条预期等待，39 条必须直接触发，43 条允许待处理或待确认。最后一批 48 条修正前通过 44 条。开发中已参考所有失败用例，不应用这些数据估计真实准确率。
 

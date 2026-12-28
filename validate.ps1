@@ -13,7 +13,7 @@ if($WindowTests){
  & .\make.ps1 -UI @common
  try {
   $steps=@(
-   'init clean examples trial alt create custom close-modal mixed detail feedback allInput doc-import watch drop-chat.png afterdrop drop-drop-money.txt afterdrop2',
+   'init clean calendar clean examples trial alt create custom close-modal mixed detail feedback allInput doc-import watch drop-chat.png afterdrop drop-drop-money.txt afterdrop2',
    'init restart corrections repair clean import batch batch2 regression edit-verify large clean'
   )
   foreach($step in $steps) {

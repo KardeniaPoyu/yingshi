@@ -179,7 +179,7 @@ namespace Yingshi {
             switch(r.cmd) {
                 case "load":
                     var stored=await Task.Run(vault.Load);
-                    return new {state=stored,ocr=Input.OcrLanguage(),inboxPath=vault.inbox,version="1.0.0"};
+                    return new {state=stored,ocr=Input.OcrLanguage(),inboxPath=vault.inbox,version="1.1.0"};
                 case "ready":
                     await models;ready=true;timer.Start(); return true;
                 case "save":

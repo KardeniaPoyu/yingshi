@@ -19,6 +19,8 @@ foreach($name in @('bge.onnx','minilm.onnx','unigram.dat','vocab.txt')){
 }
 Copy-Item -LiteralPath quickstart.txt -Destination "$target\使用说明.txt"
 Copy-Item -LiteralPath models-notices.txt -Destination "$target\licenses"
+Copy-Item -LiteralPath LICENSE -Destination $target
+Copy-Item -Path 'licenses/*.txt' -Destination "$target\licenses"
 foreach($dir in Get-ChildItem -LiteralPath pkg -Directory){
  if($dir.Name -match '^microsoft\.net\.compilers\.'){continue}
  foreach($lic in Get-ChildItem -LiteralPath $dir.FullName -File | Where-Object {$_.Name -match '^(LICENSE(\.txt)?|((Third[-]?Party[-]?)?Notices?)\.txt)$'}){

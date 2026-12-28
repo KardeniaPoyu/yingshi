@@ -8,8 +8,8 @@ using System.Reflection;
 [assembly: AssemblyTitle("应时")]
 [assembly: AssemblyDescription("应时 · 本地事件提醒")]
 [assembly: AssemblyProduct("应时")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
 
 namespace Yingshi {
     static class Program {
