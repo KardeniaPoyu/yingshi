@@ -4,9 +4,17 @@
 
 Offline Chinese-language reminders for Windows. Match incoming text, screenshots and documents against conditions using two local ONNX models. No API key required.
 
-[下载 Windows x64 便携版](https://github.com/KardeniaPoyu/yingshi/releases/latest) · [使用说明](quickstart.txt) · [参与开发](CONTRIBUTING.md) · [MIT](LICENSE)
+[下载 v1.1.0 · Windows x64](https://github.com/KardeniaPoyu/yingshi/releases/download/v1.1.0/Yingshi-v1.1.0-windows-x64.zip) · [版本说明与校验文件](https://github.com/KardeniaPoyu/yingshi/releases/tag/v1.1.0) · [使用说明](quickstart.txt) · [参与开发](CONTRIBUTING.md) · [MIT](LICENSE)
 
-![应时工作台](docs/home.png)
+![工作台捕捉到客户已确认初稿的原文，并把发报价单列入待处理](docs/active.png)
+
+## v1.1.0 有哪些变化
+
+- **工作台**把新建提醒放在左侧，消息输入与匹配结果放在中间，右侧月历显示定时安排。
+- **月历**可以按日期查看兜底检查和稍后提醒。切换月份时会保留尚未分析的草稿。
+- **键盘操作**支持 Ctrl + N 新建提醒、Ctrl + Enter 分析消息。选中日期后，用左右键移动一天，上下键移动一周。
+
+从 v1.0.0 升级时，请先退出旧版，把新版本完整解压到新目录。同一 Windows 账户下会继续使用已有的本机记录。建议先在设置中导出备份并妥善保管，备份文件为明文。
 
 ## 第一次使用
 
@@ -14,9 +22,20 @@ Offline Chinese-language reminders for Windows. Match incoming text, screenshots
 2. 在工作台找到「把报价单发给客户」，点击「试一试」，再点击「试试未发生」，观察为什么仍要等待。
 3. 点击「用这条提醒」并保存。回到工作台粘贴「客户回复，初稿已确认，按这个走。」并点击「分析消息」。核对原文后自行决定是否发出报价单。
 
+<details>
+<summary>查看首次启动时的示例工作台</summary>
+
+![新用户可以先试用报价、开票和取件三个示例](docs/home.png)
+
+</details>
+
 ## 用月历安排检查
 
 工作台的月历只标记有明确时间的事项。选择未来日期，点击「安排」右侧的加号，创建提醒时会预填那天上午 9 点，可以修改。即使消息始终没有到来，到了兜底时间也会提醒你检查。方向键可以按天或按周移动，窄窗口里月历会移到提醒列表下方。
+
+例如，明早 9 点检查客户是否确认了初稿，下午 3 点检查校样是否送到。选中日期即可查看当天的两条安排，点击其中一条可打开详情。
+
+![月历中选中一天，右侧列出当天两项兜底检查](docs/calendar.png)
 
 ## 当消息发生变化
 
