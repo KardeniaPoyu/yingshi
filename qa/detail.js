@@ -1,0 +1,1 @@
+btn('.record.ready');clickDo('openMessage',$('#dialog'));qassert(modal==='message-dialog','not showing full message');clickDo('inspect',$('#dialog'));qassert(modal==='inspect','return to reminder');btn('.explain summary');return [$('#dialog').innerText,sized()];

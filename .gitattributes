@@ -1,0 +1,7 @@
+* -text
+*.md text eol=lf
+LICENSE text eol=lf
+*.png binary
+*.ico binary
+*.webp binary
+*.docx binary

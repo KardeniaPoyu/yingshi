@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><title>应时</title>
+<link href="app.css" rel="stylesheet">
+<script defer src="icons.js"></script><script defer src="logic.js"></script><script defer src="app.js"></script>
+</head>
+<body spellcheck="false">
+<div id="shell">
+<aside id="rail" aria-label="导航"></aside>
+<main id="main" tabindex="-1"><div class="initial"><i></i>正在加载本地模型…</div></main>
+</div>
+<dialog id="dialog" aria-labelledby="modal-title"></dialog>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="dropzone" hidden></div>
+<input id="pick" type="file" hidden accept=".txt,.md,.csv,.log,.srt,.docx,.jpg,.jpeg,.png,.webp,.bmp">
+<input id="restore" type="file" hidden accept=".json">
+</body></html>

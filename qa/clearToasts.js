@@ -1,0 +1,1 @@
+$('#toasts').replaceChildren();return true;

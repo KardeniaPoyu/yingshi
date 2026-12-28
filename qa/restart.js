@@ -1,0 +1,1 @@
+qassert(state.items.length===3&&state.items[2].status==='done'&&state.items[1].status==='ready','state lost on restart');qassert(state.messages.length===5,'missing history');qassert(state.items[2].aliases.length===1,'lost alias');return [state.items.map(t=>[t.action,t.status]),state.messages.length,sized()];
